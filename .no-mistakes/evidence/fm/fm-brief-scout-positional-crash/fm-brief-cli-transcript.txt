@@ -1,0 +1,58 @@
+===== BASE 46b4651f (before fix) =====
+### [base] $ fm-brief.sh test-scout-probe --scout
+bin/fm-brief.sh: line 631: POS[1]: unbound variable
+exit=1
+data dirs: test-scout-probe 
+
+===== CHANGE b17e482b =====
+### [new] $ fm-brief.sh test-scout-probe --scout
+scaffolded: /tmp/fm-lab.UiizFE/data/test-scout-probe/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+data dirs: test-scout-probe 
+brief: data/test-scout-probe/brief.md
+16:You are in a disposable git worktree of the task repository, at a detached HEAD on a clean default branch.
+82:Write your findings to `/tmp/fm-lab.UiizFE/data/test-scout-probe/report.md`.
+
+### [new] $ fm-brief.sh s2 --scout --base-branch dev
+scaffolded: /tmp/fm-lab.mJS3VO/data/s2/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+data dirs: s2 
+brief: data/s2/brief.md
+16:You are in a disposable git worktree of the task repository, at a detached HEAD on a clean copy of its base branch.
+83:Write your findings to `/tmp/fm-lab.mJS3VO/data/s2/report.md`.
+
+### [new] $ fm-brief.sh s3 myrepo --scout
+scaffolded: /tmp/fm-lab.glt8Qk/data/s3/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+data dirs: s3 
+brief: data/s3/brief.md
+16:You are in a disposable git worktree of myrepo, at a detached HEAD on a clean default branch.
+82:Write your findings to `/tmp/fm-lab.glt8Qk/data/s3/report.md`.
+
+### [new] $ fm-brief.sh --scout
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+data dirs: 
+
+### [new] $ fm-brief.sh --mode direct-PR
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+data dirs: 
+
+### [new] $ fm-brief.sh --secondmate --no-projects
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+data dirs: 
+
+### [new] $ fm-brief.sh ship1 --mode no-mistakes
+error: ship briefs require a repository: fm-brief.sh <task-id> <repo-name> --mode <mode>
+exit=1
+data dirs: 
+
+### [new] $ fm-brief.sh ship2 myrepo --mode local-only
+scaffolded: /tmp/fm-lab.rMZ0iD/data/ship2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+data dirs: ship2 
+brief: data/ship2/brief.md
+16:You are in a disposable git worktree of myrepo, at a detached HEAD on a clean default branch.
+
