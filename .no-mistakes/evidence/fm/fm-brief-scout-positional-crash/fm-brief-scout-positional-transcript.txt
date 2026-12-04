@@ -1,0 +1,53 @@
+== baseline (pre-fix c136fa75) ==
+$ (old) bin/fm-brief.sh base-scout --scout
+bin/.old-brief.sh: line 653: POS[1]: unbound variable
+exit=1
+
+== fixed (HEAD) ==
+$ bin/fm-brief.sh s1 --scout
+scaffolded: /tmp/fm-lab.I2IWUw/data/s1/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+$ bin/fm-brief.sh s2 --scout --base-branch develop
+scaffolded: /tmp/fm-lab.I2IWUw/data/s2/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+$ bin/fm-brief.sh s3 myrepo --scout
+scaffolded: /tmp/fm-lab.I2IWUw/data/s3/brief.md (scout; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+$ bin/fm-brief.sh ship1 --mode no-mistakes
+error: ship briefs require a repository: fm-brief.sh <task-id> <repo-name> --mode <mode>
+exit=1
+
+data/ship1 left behind: no
+
+$ bin/fm-brief.sh --scout
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+
+$ bin/fm-brief.sh --mode direct-PR
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+
+$ bin/fm-brief.sh --secondmate --no-projects
+error: briefs require a task id as the first positional argument; see fm-brief.sh --help
+exit=1
+
+$ bin/fm-brief.sh ship2 myrepo --mode local-only
+scaffolded: /tmp/fm-lab.I2IWUw/data/ship2/brief.md (ship, mode=local-only; replace {TASK} and {FIRSTMATE_SPEC})
+exit=0
+
+== rendered Setup lines ==
+[s1]
+You are in a disposable git worktree of the task repository, at a detached HEAD on a clean default branch.
+[s2]
+You are in a disposable git worktree of the task repository, at a detached HEAD on a clean copy of its base branch.
+Base branch: develop
+[s3]
+You are in a disposable git worktree of myrepo, at a detached HEAD on a clean default branch.
+[ship2]
+You are in a disposable git worktree of myrepo, at a detached HEAD on a clean default branch.
+== downstream: fm_brief_base_branches (bin/fm-dod-lib.sh) on scout briefs ==
+[s1] ''
+[s2] 'develop'
